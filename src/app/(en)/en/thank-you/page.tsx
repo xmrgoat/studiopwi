@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ThanksPage locale="en" kind="contact" />;
+  return <ThanksPage locale="en" />;
 }
