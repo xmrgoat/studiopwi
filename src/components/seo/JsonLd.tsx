@@ -171,6 +171,9 @@ export function LocalBusinessLd({ locale, withCare = false }: { locale: Locale; 
         ...plans.map((plan) => ({
           "@type": "Offer",
           url: offersUrl,
+          // Top-level too, for validators that expect Offer.price.
+          price: plan.price,
+          priceCurrency: "CHF",
           priceSpecification: {
             "@type": "UnitPriceSpecification",
             price: plan.price,
@@ -251,7 +254,10 @@ export function ContactPageLd({ locale }: { locale: Locale }) {
     description: site.contactPage.seo.description,
     inLanguage: contentLanguage[locale],
     isPartOf: { "@id": WEBSITE_ID },
-    about: { "@id": BUSINESS_ID },
+    // The organization, not #business: the ProfessionalService node is only
+    // defined on the homepages and /services, and Google doesn't resolve an
+    // @id across pages. #organization is on every page (RootShell).
+    about: { "@id": ORG_ID },
     ...translationOf(locale, `${abs(routes.contact.fr)}#webpage`),
   };
   return <Ld data={data} />;
@@ -300,7 +306,7 @@ export function ProjectPageLd({ locale, project }: { locale: Locale; project: Pr
       "@type": "WebSite",
       name: project.client,
       url: project.site.url,
-      creator: { "@id": BUSINESS_ID },
+      creator: { "@id": ORG_ID }, // defined on every page; #business is not
       image,
     },
     ...translationOf(locale, `${abs(projectPath("fr", project.slug))}#webpage`),
