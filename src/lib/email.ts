@@ -50,13 +50,12 @@ export async function sendLeadNotification(input: LeadEmailInput) {
       "",
       input.message ? "Message :" : "(pas de message)",
       input.message || null,
+      audit ? "" : null,
       audit
-        ? "
-À livrer : audit PDF sous 1 à 2 jours ouvrables, maquette de la page d'accueil sous 1 à 3 jours ouvrables."
+        ? "À livrer : audit PDF sous 1 à 2 jours ouvrables, maquette de la page d'accueil sous 1 à 3 jours ouvrables."
         : null,
     ]
       .filter((line): line is string => line !== null)
-      .join("
-"),
+      .join("\n"),
   });
 }
