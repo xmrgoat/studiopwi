@@ -27,7 +27,7 @@ const pages: Page[] = [
     changeFrequency: "yearly" as const,
     priority: 0.7,
   })),
-  { paths: routes.privacy, lastModified: "2026-11-20", changeFrequency: "yearly", priority: 0.3 },
+  { paths: routes.privacy, lastModified: "2026-12-02", changeFrequency: "yearly", priority: 0.3 },
   { paths: routes.terms, lastModified: "2026-11-20", changeFrequency: "yearly", priority: 0.3 },
   { paths: routes.legalNotice, lastModified: "2026-11-20", changeFrequency: "yearly", priority: 0.3 },
 ];
