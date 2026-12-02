@@ -63,13 +63,6 @@
   border-color: var(--color-text);
 }
 
-/* Disabled while "Pas encore de site" is ticked: faded, no hover. */
-.field input:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  border-color: var(--color-line-strong);
-}
-
 .submit {
   display: flex;
   flex-direction: column;
