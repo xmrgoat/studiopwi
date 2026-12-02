@@ -18,8 +18,7 @@ export const ui = {
   updated: "Updated:",
   quoteOpen: "“",
   quoteClose: "”",
-  contactError: "Your message couldn't be sent. Email us directly at",
-  auditError: "Your request couldn't be sent. Email us directly at",
+  contactError: "Your request couldn't be sent. Email us directly at",
   switcher: {
     short: "FR",
     label: "Version française",
