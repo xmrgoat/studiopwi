@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       locale="fr"
       eyebrow="Légal — Données personnelles"
       title="Politique de confidentialité"
-      updated="13 novembre 2026"
+      updated="2 décembre 2026"
     >
       <p>
         La présente politique de confidentialité décrit comment Studio PWI (ci-après
