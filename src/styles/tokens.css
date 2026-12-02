@@ -31,10 +31,7 @@
 
   /* ── Action (CTA) ────────────────────────────────────── */
   --color-action:           var(--color-accent);
-  /* Ink 8% darker: plain ink on the accent is 4.43:1, just under WCAG AA
-     (4.5:1), and Lighthouse flagged every CTA label. This is #326053, 5.26:1,
-     and reads as the same green. Use it for any text set on the accent. */
-  --color-action-text:      color-mix(in oklch, var(--color-text) 92%, black);
+  --color-action-text:      var(--color-text);
   --shadow-action:          0 4px 16px -2px color-mix(in srgb, var(--color-accent) 35%, transparent);
   --shadow-action-outline:  0 4px 16px -2px color-mix(in srgb, var(--color-text) 35%, transparent);
   /* Hovered service card — a soft ink drop under the lift. */
