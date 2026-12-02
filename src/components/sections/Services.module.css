@@ -201,9 +201,12 @@
   font-weight: var(--fw-bold);
 }
 
+/* Underlined: the lead beside it is bold too, so weight alone can't mark
+   the link. */
 .careLink a {
   color: var(--color-text);
   font-weight: var(--fw-bold);
+  text-decoration: underline;
   text-underline-offset: 3px;
 }
 
