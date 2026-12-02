@@ -15,19 +15,24 @@ const langTag = (locale: Lang) => (locale === "fr" ? "" : ` (${locale.toUpperCas
 type LeadEmailInput = {
   name: string;
   email: string;
-  phone?: string;
-  company?: string;
+  site: string;
   message: string;
+  phone?: string;
   tier?: string;
   source: string;
   locale: Lang;
 };
 
+// One form, two kinds of email, told apart by the subject prefix the inbox
+// filters use: a site given means "Demande d'audit" (the site first, since it
+// is the work to be done); no site, "Nouveau lead".
 export async function sendLeadNotification(input: LeadEmailInput) {
+  const audit = input.site !== "";
+  const tier = input.tier ? ` [${input.tier.toUpperCase()}]` : "";
   const subject =
-    (input.tier
-      ? `Nouveau lead [${input.tier.toUpperCase()}] — ${input.name}`
-      : `Nouveau lead — ${input.name}`) + langTag(input.locale);
+    (audit
+      ? `Demande d'audit${tier} — ${input.name} (${input.site})`
+      : `Nouveau lead${tier} — ${input.name}`) + langTag(input.locale);
 
   return resend.emails.send({
     from: env.RESEND_FROM,
@@ -35,53 +40,23 @@ export async function sendLeadNotification(input: LeadEmailInput) {
     replyTo: input.email,
     subject,
     text: [
+      audit ? `Site   : ${input.site}` : null,
       `Nom    : ${input.name}`,
       `Email  : ${input.email}`,
       input.phone ? `Tél.   : ${input.phone}` : null,
-      input.company ? `Société: ${input.company}` : null,
       input.tier ? `Tier   : ${input.tier}` : null,
       `Source : ${input.source}`,
       langLine(input.locale, 7),
       "",
-      "Message :",
-      input.message,
-    ]
-      .filter((line): line is string => line !== null)
-      .join("\n"),
-  });
-}
-
-type AuditEmailInput = {
-  name: string;
-  company: string;
-  email: string;
-  site: string;
-  noSite: boolean;
-  locale: Lang;
-};
-
-// An audit request: its own subject prefix so it can be filtered apart from
-// contact leads, and the site first, since it is the work to be done.
-export async function sendAuditRequest(input: AuditEmailInput) {
-  const site = input.noSite ? "pas de site" : input.site;
-  return resend.emails.send({
-    from: env.RESEND_FROM,
-    to: env.LEADS_TO,
-    replyTo: input.email,
-    subject: `Demande d'audit — ${input.company} (${site})${langTag(input.locale)}`,
-    text: [
-      `Site      : ${site}`,
-      `Entreprise: ${input.company}`,
-      `Nom       : ${input.name}`,
-      `Email     : ${input.email}`,
-      langLine(input.locale, 10),
-      "",
-      input.noSite
-        ? "Pas de site : partir de la fiche Google de l'entreprise."
+      input.message ? "Message :" : "(pas de message)",
+      input.message || null,
+      audit
+        ? "
+À livrer : audit PDF sous 1 à 2 jours ouvrables, maquette de la page d'accueil sous 1 à 3 jours ouvrables."
         : null,
-      "À livrer : audit PDF sous 1 à 2 jours ouvrables, maquette de la page d'accueil sous 1 à 3 jours ouvrables.",
     ]
       .filter((line): line is string => line !== null)
-      .join("\n"),
+      .join("
+"),
   });
 }
