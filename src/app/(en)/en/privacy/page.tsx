@@ -19,7 +19,7 @@ export default function PrivacyPage() {
       locale="en"
       eyebrow="Legal — Personal data"
       title="Privacy policy"
-      updated="November 13, 2026"
+      updated="December 2, 2026"
     >
       <p>
         This privacy policy explains how Studio PWI (&ldquo;we&rdquo;, &ldquo;our&rdquo; or
