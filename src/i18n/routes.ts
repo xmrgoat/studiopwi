@@ -6,6 +6,7 @@ import { hreflang, type Locale } from "./locales";
 // so a page can't link to a translation that doesn't exist.
 export const routes = {
   home: { fr: "/", en: "/en" },
+  services: { fr: "/services", en: "/en/services" },
   contact: { fr: "/contact", en: "/en/contact" },
   legalNotice: { fr: "/mentions-legales", en: "/en/legal-notice" },
   privacy: { fr: "/confidentialite", en: "/en/privacy" },
