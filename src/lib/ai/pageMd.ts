@@ -1,4 +1,4 @@
-import { chf, getDictionary, type CarePlan, type CaseStudy, type Service } from "@/content";
+import { chf, getDictionary, type CaseStudy, type Service } from "@/content";
 import type { Locale } from "@/i18n/locales";
 import { SITE_URL } from "@/i18n/metadata";
 import { routes } from "@/i18n/routes";
@@ -127,15 +127,11 @@ export function renderPageMd(locale: Locale): string {
     push(tier.description, "");
     push(`**${L.includes}**`, "");
     for (const f of tier.features) push(`- ${f}`);
-    push("", `${L.moreInfo}${L.sep} ${section(`#${site.ids.services}`)}`, "");
+    push("", `${L.moreInfo}${L.sep} ${abs(routes.services[locale])}`, "");
   }
   push(`> ${services.reassurance}`, "");
-  push(`### ${services.care.headline}`, "", services.care.intro, "");
-  for (const plan of services.care.plans as readonly CarePlan[]) {
-    const featured = plan.featured ? ` *(${services.featuredBadge})*` : "";
-    push(`- **${plan.title}**${featured} — ${money(plan.price)}${ui.perMonth}${L.sep} ${plan.features.join(L.listSep)}`);
-  }
-  push("", services.care.footnote, "");
+  // The monthly care plans are on /services, not on the homepage.
+  push(`${services.careLink.lead} [${services.careLink.label}](${abs(routes.services[locale])})`, "");
   rule();
 
   // ---------- Why us ----------
