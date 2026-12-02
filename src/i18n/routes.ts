@@ -10,9 +10,9 @@ export const routes = {
   legalNotice: { fr: "/mentions-legales", en: "/en/legal-notice" },
   privacy: { fr: "/confidentialite", en: "/en/privacy" },
   terms: { fr: "/conditions-generales", en: "/en/terms" },
-  // The conversion page. Each view is one request (audit or question) in Vercel Analytics, so they
-  // is noindex, out of the sitemap and never a language-switch target (see
-  // switchMap): only a successful form send may land on them.
+  // The conversion page. Each view is one request (audit or question) in
+  // Vercel Analytics, so it is noindex, out of the sitemap and never a
+  // language-switch target (see switchMap): only a successful send lands here.
   thanks: { fr: "/merci", en: "/en/thank-you" },
   llms: { fr: "/llms.txt", en: "/en/llms.txt" },
   pageMd: { fr: "/page.md", en: "/en/page.md" },
