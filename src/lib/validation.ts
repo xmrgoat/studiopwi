@@ -8,20 +8,14 @@ const MESSAGES = {
   fr: {
     nameRequired: "Indiquez votre nom",
     nameShort: "Nom trop court",
-    companyRequired: "Indiquez le nom de votre entreprise",
     emailRequired: "Indiquez votre email",
     emailInvalid: "Email invalide",
-    messageShort: "Message trop court",
-    siteRequired: "Indiquez votre site, ou cochez « Pas encore de site »",
   },
   en: {
     nameRequired: "Please enter your name",
     nameShort: "Name is too short",
-    companyRequired: "Please enter your company name",
     emailRequired: "Please enter your email",
     emailInvalid: "Invalid email address",
-    messageShort: "Message is too short",
-    siteRequired: "Enter your website, or tick “No website yet”",
   },
 } as const satisfies Record<Locale, Record<string, string>>;
 
@@ -31,17 +25,21 @@ export function requestLocale(json: unknown): Locale {
   return isLocale(value) ? value : "fr";
 }
 
+// The one contact form (December 2026): nom, email, then two optional
+// fields. A site means an audit + homepage draft request; no site, a question
+// (or a firm without a site, whose audit starts from its Google listing).
+// `site` is free text, not a URL: visitors type "monsite.ch" without a scheme.
 export function contactSchemaFor(locale: Locale) {
   const m = MESSAGES[locale];
   return z.object({
     name: z.string({ required_error: m.nameRequired }).trim().min(2, m.nameShort).max(120),
     email: z.string({ required_error: m.emailRequired }).trim().email(m.emailInvalid).max(200),
+    site: z.string().trim().max(300).default(""),
+    message: z.string().trim().max(4000).default(""),
     // Free-form: Swiss numbers get written 076 612 27 41, +41 76 612 27 41 and
-    // several other ways, and rejecting a real number loses a lead.
+    // several other ways, and rejecting a real number loses a lead. No field
+    // sends it any more; kept optional so an old cached page doesn't break.
     phone: z.string().trim().max(40).optional(),
-    company: z.string().trim().max(120).optional(),
-    currentSite: z.string().trim().max(300).optional(),
-    message: z.string().trim().min(10, m.messageShort).max(4000),
     tier: z.enum(["showcase", "growth", "partnership"]).optional(),
     source: z
       .enum(["hero", "services", "final-cta", "direct", "contact"])
@@ -57,32 +55,3 @@ export function contactSchemaFor(locale: Locale) {
 }
 
 export type ContactInput = z.infer<ReturnType<typeof contactSchemaFor>>;
-
-// The free audit + homepage draft request (ui/AuditForm, first in the
-// contact section). `site` is free text, not a URL: visitors type
-// "monsite.ch" without a scheme. Firms with no site yet tick `noSite`, and
-// the work starts from their company's Google listing instead.
-export function auditSchemaFor(locale: Locale) {
-  const m = MESSAGES[locale];
-  return z
-    .object({
-      name: z.string({ required_error: m.nameRequired }).trim().min(2, m.nameShort).max(120),
-      company: z
-        .string({ required_error: m.companyRequired })
-        .trim()
-        .min(2, m.companyRequired)
-        .max(160),
-      site: z.string().trim().max(300).default(""),
-      noSite: z.boolean().default(false),
-      email: z.string({ required_error: m.emailRequired }).trim().email(m.emailInvalid).max(200),
-      locale: z.enum(["fr", "de", "en"]).default("fr"),
-      // Honeypot, permissive for the same reason as the contact schema's.
-      website: z.string().optional(),
-    })
-    .refine((d) => d.noSite || d.site.length >= 3, {
-      path: ["site"],
-      message: m.siteRequired,
-    });
-}
-
-export type AuditInput = z.infer<ReturnType<typeof auditSchemaFor>>;
