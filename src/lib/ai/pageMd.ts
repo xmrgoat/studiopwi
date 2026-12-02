@@ -1,3 +1,4 @@
+import { facts } from "@/content/facts";
 import { chf, getDictionary, type CaseStudy, type Service } from "@/content";
 import type { Locale } from "@/i18n/locales";
 import { SITE_URL } from "@/i18n/metadata";
@@ -25,9 +26,9 @@ const LABELS = {
     duration: "Durée",
     includes: "Inclut :",
     moreInfo: "Plus d'infos",
-    requestAudit: "Formulaire (nom, email, site et message facultatifs)",
+    requestAudit: "Formulaire (nom et email obligatoires ; site et message facultatifs)",
     alsoOn: "aussi sur",
-    bookCall: "Réserver un appel de 30 minutes",
+    bookCall: `Réserver un appel de ${facts.callMinutes} minutes`,
     meta: "Métadonnées",
     name: "Nom",
     domain: "Domaine",
@@ -59,7 +60,7 @@ const LABELS = {
     moreInfo: "More info",
     requestAudit: "Form (name, email, optional website and message)",
     alsoOn: "also at",
-    bookCall: "Book a 30-minute call",
+    bookCall: `Book a ${facts.callMinutes}-minute call`,
     meta: "Metadata",
     name: "Name",
     domain: "Domain",
