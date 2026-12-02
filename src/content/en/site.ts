@@ -90,7 +90,7 @@ export const site = {
     primaryCta: { label: "Get my free audit + mockup", href: `#${ids.contact}` },
   },
 
-  // Kept in step with the French block; only `form` is shown today. The
+  // Kept in step with the French block, and unused (see there). The
   // example stays anonymised: the audited firm has not agreed to appear.
   audit: {
     eyebrow: "Free",
@@ -147,20 +147,6 @@ export const site = {
       caption: "The level of finish of our mockups: here, the homepage we designed for Ô Paysage.",
     },
     scarcity: `${facts.auditsPerWeek} free audits per week, first come, first served.`,
-    form: {
-      title: "Free audit + homepage mockup",
-      lead: `We review your website within ${days(facts.auditDays)}, then send you a mockup of your homepage within ${facts.draftDays[0]}–${facts.draftDays[1]} days. ${facts.auditsPerWeek} audits per week.`,
-      name: { label: "Name", placeholder: "First and last name" },
-      company: { label: "Company", placeholder: "Your company name" },
-      site: {
-        label: "Website",
-        placeholder: "www.your-site.com",
-        noSite: "No website yet",
-      },
-      email: { label: "Email", placeholder: "you@email.com" },
-      submit: "Get my free audit + mockup",
-      reassurance: "Free, no strings attached. The audit is yours to keep, even if we never work together.",
-    },
   },
 
   whyUs: {
@@ -259,22 +245,21 @@ export const site = {
 
   contact: {
     title: "Contact us",
-    lead:
-      "Start with a free audit of your website and a mockup of your homepage. Got another question? Just use the form below.",
     trustSignals: [`Reply within ${facts.replyHours} hours`, "Free, no strings attached"],
-    generalTitle: "Another question?",
-    booking: {
+    call: {
       lead: "Rather talk it through?",
-      note: "Opens Calendly in a new tab.",
+      booking: "Book a call",
     },
     phoneLabel: "Or call us",
-    whatsappLead: "Quick question?",
     form: {
+      title: "Free audit + homepage mockup",
+      lead: "Leave your website address and we'll send you an audit and a mockup of your homepage. Got another question? Write it in the message.",
       name: { label: "Name", placeholder: "First and last name" },
       email: { label: "Email", placeholder: "you@email.com" },
-      message: { label: "Message", placeholder: "What would you like to improve?" },
-      submit: "Send my message",
-      reassurance: `Reply within ${facts.replyHours} hours, free and no strings attached.`,
+      site: { label: "Your website (if you have one)", placeholder: "www.your-site.com" },
+      message: { label: "Message (optional)", placeholder: "What would you like to improve?" },
+      submit: "Get my free audit",
+      reassurance: `Reply within ${facts.replyHours} hours. The audit is yours to keep, even if we never work together.`,
       offerPrefill: "I'm interested in the {plan} plan.",
     },
   },
@@ -302,17 +287,10 @@ export const site = {
 
   // /en/thank-you — the English contact leads, counted apart from /merci.
   thanks: {
-    title: "Message received",
-    body: `Thank you. We'll get back to you within ${facts.replyHours} hours. If you'd rather talk, book a ${facts.callMinutes}-minute call right now:`,
+    title: "Request received",
+    body: `Thank you. We'll get back to you within ${facts.replyHours} hours. If you left your website, your audit arrives within ${days(facts.auditDays)} and your homepage mockup within ${days(facts.draftDays)}. If you'd rather talk, book a ${facts.callMinutes}-minute call right now:`,
     bookingLabel: "Book my call now",
     nextCta: { label: "See our case study", href: `/en#${ids.caseStudy}` },
-  },
-
-  // /en/thank-you-audit — the English audit requests.
-  auditThanks: {
-    title: "Audit request received",
-    body: `Thank you. Your audit will arrive by email within ${days(facts.auditDays)}, and your homepage mockup within ${days(facts.draftDays)}. If this week's ${facts.auditsPerWeek} audits are already taken, we'll email you right away with a date.`,
-    nextCta: { label: "See our work", href: `/en#${ids.caseStudy}` },
   },
 
   footer: {
