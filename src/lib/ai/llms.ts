@@ -152,7 +152,7 @@ ${work
 - **WhatsApp**: ${site.whatsapp.number} (for a quick question)
 - **Address**: ${site.address}
 - **Response time**: ${site.contact.trustSignals[0]}
-- **Free audit + homepage draft**: request form at ${contactUrl} (name, company, website or "no site yet", email)
+- **Free audit + homepage draft, or any question**: one form at ${contactUrl} (name, email, then website and message, both optional; leaving the website empty is fine for firms without one)
 - **Free discovery call (30 min)**: book a slot directly at ${site.booking.url}
 - **Main site**: ${abs(routes.home[locale])}
 - **Full homepage content as Markdown**: ${abs(routes.pageMd[locale])} *(clean Markdown mirror of the homepage — preferred over scraping the HTML)*
