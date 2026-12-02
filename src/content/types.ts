@@ -61,6 +61,14 @@ export type ServicesCopy = {
     footnote: string;
     cta: { label: string; href: string };
   };
+  /** Under the homepage's three cards: the monthly plans live on /services. */
+  careLink: { lead: string; label: string };
+  /** /services: the tiers and the monthly plans, a short FAQ, the form. */
+  page: {
+    seo: { title: string; description: string };
+    /** Picked by question text from `site.faq.items` (Faq throws if one is missing). */
+    faq: { questions: readonly string[]; more: { label: string; href: string } };
+  };
   /** Words the JSON-LD offer catalog and the AI files use around the names. */
   schema: {
     tierName: (title: string) => string;
