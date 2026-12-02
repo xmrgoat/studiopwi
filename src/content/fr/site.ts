@@ -101,7 +101,7 @@ export const site = {
   // the same in the bar and the phone drawer.
   nav: [
     { label: "À propos", href: `#${ids.about}` },
-    { label: "Services", href: `#${ids.services}` },
+    { label: "Services", href: "/services" },
     { label: "Réalisations", menu: "projects" },
     { label: "Contact", href: "/contact" },
   ],
@@ -361,7 +361,7 @@ export const site = {
     nav: [
       { label: "Accueil", href: `#${ids.main}` },
       { label: "À propos", href: `#${ids.about}` },
-      { label: "Services", href: `#${ids.services}` },
+      { label: "Services", href: "/services" },
       { label: "Notre démarche", href: `#${ids.process}` },
       { label: "Contact", href: "/contact" },
     ],
