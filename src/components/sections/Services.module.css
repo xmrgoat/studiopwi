@@ -1,5 +1,7 @@
 /* Services — Figma "Studio PWI  service" (1440×1320) and "mobile project".
-   Header on 1–7 / 8–12, three 4-column cards, footnote across the full width. */
+   Header on 1–7 / 8–12, three 4-column cards, footnote across the full width.
+   The homepage stops there, with a link to /services; the page adds the
+   monthly care plans. */
 
 .section {
   background: var(--color-bg);
@@ -185,7 +187,41 @@
   text-transform: uppercase;
 }
 
-/* ── Monthly care plans ──────────────────────────────── */
+/* Homepage only: under the footnote, the way to the monthly plans on
+   /services. Body text, the link in bold ink like the other text links. */
+.careLink {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-normal);
+}
+
+.careLinkLead {
+  font-weight: var(--fw-bold);
+}
+
+.careLink a {
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+  text-underline-offset: 3px;
+}
+
+/* ── /services page variant ──────────────────────────── */
+
+/* First block on the page, so it clears the fixed header, as /contact does:
+   104 + 48px on a phone, 104 + 56px on desktop. */
+.page {
+  padding-top: calc(var(--header-height) + var(--space-6));
+}
+
+@media (min-width: 1025px) {
+  .page {
+    padding-top: calc(var(--header-height) + var(--space-6) + var(--space-2));
+  }
+}
+
+/* ── Monthly care plans (on /services) ───────────────── */
 
 .careHeader {
   row-gap: var(--space-3);
@@ -345,6 +381,31 @@
     animation: check-tick 0.5s var(--ease-spring)
       calc(var(--reveal-delay) + 0.35s + var(--i, 0) * var(--stagger-tight))
       backwards;
+  }
+}
+
+/* On /services the header is above the fold and holds the h1 (the LCP
+   candidate), so it is not a Reveal: the title only rises, never fades, and
+   the intro fades up behind it. */
+@media (prefers-reduced-motion: no-preference) {
+  .page .headline {
+    animation: title-rise var(--duration-hero) var(--ease-expo) backwards;
+  }
+  .page .intro {
+    animation: intro-in var(--duration-reveal) var(--ease-out) 0.15s backwards;
+  }
+}
+
+@keyframes title-rise {
+  from {
+    transform: translateY(var(--motion-rise));
+  }
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-rise-sm));
   }
 }
 
