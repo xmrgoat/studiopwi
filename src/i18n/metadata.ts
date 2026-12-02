@@ -3,7 +3,9 @@ import { getDictionary } from "@/content";
 import { ogLocale, otherLocale, type Locale } from "./locales";
 import { alternates, routes, type PagePaths } from "./routes";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.studiopwi.com";
+// Trailing slashes trimmed: every URL is built as `${SITE_URL}/path`, and a
+// "https://www.studiopwi.com/" in the env would otherwise double the slash.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.studiopwi.com").replace(/\/+$/, "");
 
 /** The generated Open Graph card for each language. */
 export const ogImagePath: Record<Locale, string> = {
