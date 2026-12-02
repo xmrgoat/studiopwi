@@ -42,6 +42,16 @@ export default function Contact({ locale, page = false }: { locale: Locale; page
     thanksHref: routes.thanks[locale],
   };
 
+  const formBlock = (
+    <>
+      <div className={styles.formHead}>
+        <Sub className={styles.formTitle}>{form.title}</Sub>
+        <p className={styles.formLead}>{form.lead}</p>
+      </div>
+      <ContactForm locale={locale} copy={formCopy} source="contact" />
+    </>
+  );
+
   const intro = (
     <>
       <Title className={styles.title}>{title}</Title>
@@ -69,13 +79,16 @@ export default function Contact({ locale, page = false }: { locale: Locale; page
           <Reveal className={styles.copy}>{intro}</Reveal>
         )}
 
-        <Reveal className={styles.formCol} order={1}>
-          <div className={styles.formHead}>
-            <Sub className={styles.formTitle}>{form.title}</Sub>
-            <p className={styles.formLead}>{form.lead}</p>
-          </div>
-          <ContactForm locale={locale} copy={formCopy} source="contact" />
-        </Reveal>
+        {/* On /contact the form is above the fold: a Reveal would keep it at
+            opacity 0 until hydration (about 6.5 s on a slow phone, and the
+            page's LCP), so there it shows on load like the intro. */}
+        {page ? (
+          <div className={styles.formCol}>{formBlock}</div>
+        ) : (
+          <Reveal className={styles.formCol} order={1}>
+            {formBlock}
+          </Reveal>
+        )}
 
         <Reveal className={styles.call} order={2}>
           <p className={styles.callLine}>
