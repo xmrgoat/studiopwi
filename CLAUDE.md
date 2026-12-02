@@ -190,7 +190,6 @@ The user wants **a commit and push to `origin/main` after every individual file 
 These are real content questions, not code defects:
 
 - The case study is titled **Jimi Builds** / `jimibuilds.com`, but the screenshot the Figma supplies is the **Eco Garden** site. One of the two is wrong.
-- `site.footer.social` LinkedIn URL is a **guess** — the Figma supplies an icon but no href.
 - The Figma states the discovery call as **30 min** (process step) and **20 minutes** (contact lead). Both are currently in the content as written.
 - The legal pages still describe newsletter subscriptions and data retention that no longer happen — see below.
 
