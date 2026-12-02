@@ -19,8 +19,7 @@ export const ui = {
   quoteOpen: "« ",
   quoteClose: " »",
   // Shown when a send fails, followed by the contact address.
-  contactError: "Votre message n'a pas pu être envoyé. Écrivez-nous directement à",
-  auditError: "Votre demande n'a pas pu être envoyée. Écrivez-nous directement à",
+  contactError: "Votre demande n'a pas pu être envoyée. Écrivez-nous directement à",
   // The header link to the same page in the other language. Written in that
   // language, with lang/hrefLang set on the link.
   switcher: {
