@@ -133,6 +133,29 @@ export const services = {
     cta: { label: "Commencer mon projet", href: "#contact" },
   },
 
+  // The homepage shows the three packages only (December 2026); this line
+  // under them leads to /services, where the monthly plans are.
+  careLink: {
+    lead: "Et après la mise en ligne ?",
+    label: "Voir nos forfaits de maintenance mensuelle",
+  },
+
+  page: {
+    seo: {
+      title: "Services et prix : sites web pour paysagistes",
+      description: `Trois offres à prix fixe, de ${chf(t.showcase.price)} à ${chf(t.partnership.price)}, et une maintenance mensuelle dès ${chf(c["care-essentiel"].price)} par mois. Pour les paysagistes en Suisse.`,
+    },
+    faq: {
+      questions: [
+        "Comment se passe le paiement ?",
+        "Qui s'occupe de l'hébergement ?",
+        "Et le nom de domaine ?",
+        "Puis-je modifier mon site moi-même ?",
+      ],
+      more: { label: "Voir toutes les questions", href: "/#faq" },
+    },
+  },
+
   schema: {
     tierName: (title: string) => `Offre ${title} — site web pour paysagistes`,
     tierType: "Création de site web",
