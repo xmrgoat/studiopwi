@@ -71,9 +71,9 @@ const projects = [
     slug: "jimi-builds",
     client: "Jimi Builds",
     seo: {
-      title: "Jimi Builds : le site web d'un paysagiste au Colorado",
+      title: "Jimi Builds : site d'un paysagiste au Colorado",
       description:
-        "Étude de cas : Jimi Builds, paysagiste au Colorado, n'avait pas de site. Une page claire présente aujourd'hui ses services et invite à demander un rendez-vous.",
+        "Étude de cas : Jimi Builds, paysagiste au Colorado, n'avait pas de site. Une page claire présente ses services et invite à demander un rendez-vous.",
     },
     title: "Site web paysagiste\nau Colorado.",
     summary:
@@ -137,9 +137,9 @@ const projects = [
     slug: "o-paysage",
     client: "Ô Paysage",
     seo: {
-      title: "Ô Paysage : le nouveau site d'un paysagiste à Saint-Aubin",
+      title: "Ô Paysage : site d'un paysagiste à Saint-Aubin",
       description:
-        "Étude de cas : Nicolas Descloux, paysagiste à Saint-Aubin (FR), avait perdu son site. Nous lui en avons créé un nouveau, de trois pages, qui facilite les demandes de devis.",
+        "Étude de cas : Nicolas Descloux, paysagiste à Saint-Aubin (FR), avait perdu son site. Son nouveau site de trois pages facilite les demandes de devis.",
     },
     title: "Site web paysagiste\nà Saint-Aubin.",
     summary:
@@ -151,7 +151,7 @@ const projects = [
     ],
     site: { url: "https://o-paysage.ch", label: "o-paysage.ch" },
     problem: {
-      title: "Un bon paysagiste\nun site perdu",
+      title: "Un bon paysagiste,\nun site perdu",
       lead: "Son ancien site ne lui appartenait plus.",
       body: [
         "Nicolas n'avait plus accès à son site. À son adresse, on tombait tantôt sur l'ancien site, tantôt sur un casino en ligne ou une page « domaine à vendre ».",
