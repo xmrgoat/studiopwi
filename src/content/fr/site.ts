@@ -117,9 +117,8 @@ export const site = {
 
   // The lead magnet (November 2026): a free audit of the visitor's site, then
   // a draft of their homepage. Its homepage section was removed at the
-  // owner's request; the offer now lives in the contact section, where
-  // `form` feeds AuditForm (first, above the general form) and /merci-audit.
-  // The rest of this block is kept for whatever showcase replaces the
+  // owner's request; the offer now lives in the contact form (its copy is
+  // `contact.form`). This block is unused, kept for whatever showcase replaces the
   // section. Capacity is real — the owner does 5 a week — so the scarcity
   // line states a fact, not a countdown.
   //
@@ -185,21 +184,6 @@ export const site = {
       caption: "Le niveau de finition de nos maquettes : ici, la page d'accueil conçue pour Ô Paysage.",
     },
     scarcity: `${facts.auditsPerWeek} audits gratuits par semaine, dans l'ordre des demandes.`,
-    form: {
-      title: "Audit + maquette gratuits",
-      lead: `Nous analysons votre site sous ${days(facts.auditDays)}, puis vous envoyons une maquette de votre page d'accueil sous ${facts.draftDays[0]} à ${facts.draftDays[1]} jours. ${facts.auditsPerWeek} audits par semaine.`,
-      name: { label: "Nom", placeholder: "Prénom et nom" },
-      company: { label: "Entreprise", placeholder: "Nom de votre entreprise" },
-      site: {
-        label: "Site web",
-        placeholder: "www.votre-site.ch",
-        // Checking it disables the field: we start from the Google listing.
-        noSite: "Pas encore de site",
-      },
-      email: { label: "Email", placeholder: "votre@email.com" },
-      submit: "Recevoir mon audit + maquette gratuits",
-      reassurance: "Gratuit et sans engagement. L'audit est à vous, même si nous ne travaillons jamais ensemble.",
-    },
   },
 
   whyUs: {
@@ -305,26 +289,27 @@ export const site = {
 
   contact: {
     title: "Contactez-nous",
-    lead:
-      "Commencez par un audit gratuit de votre site et une maquette de votre page d'accueil. Une autre question ? Le formulaire juste en dessous suffit.",
     // A promise the owner keeps: 24 h, weekends included.
     trustSignals: [`Réponse sous ${facts.replyHours} h`, "Gratuit et sans engagement"],
-    // Title over the general form, which follows the audit form.
-    generalTitle: "Une autre question ?",
-    // The second path: the call, booked without waiting for a reply.
-    booking: {
+    // The second path, one quiet line beside the form: the call, booked
+    // without waiting for a reply, or a WhatsApp message.
+    call: {
       lead: "Vous préférez en parler ?",
-      note: "Ouvre Calendly dans un nouvel onglet.",
+      booking: "Réserver un appel",
     },
     phoneLabel: "Ou appelez-nous",
-    whatsappLead: "Une question rapide ?",
+    // The one form (December 2026): a site given asks for the free audit +
+    // homepage draft; left empty, it is a question or a firm without a site.
     form: {
+      title: "Audit + maquette gratuits",
+      lead: "Laissez l'adresse de votre site : nous vous envoyons un audit et une maquette de votre page d'accueil. Une autre question ? Écrivez-la dans le message.",
       name: { label: "Nom", placeholder: "Prénom et nom" },
       email: { label: "Email", placeholder: "votre@email.com" },
-      message: { label: "Message", placeholder: "Que souhaitez-vous améliorer ?" },
-      submit: "Envoyer ma demande",
+      site: { label: "Votre site (si vous en avez un)", placeholder: "www.votre-site.ch" },
+      message: { label: "Message (facultatif)", placeholder: "Que souhaitez-vous améliorer ?" },
+      submit: "Recevoir mon audit gratuit",
       // Reassurance under the submit button, where the hesitation happens.
-      reassurance: `Réponse sous ${facts.replyHours} h, gratuite et sans engagement.`,
+      reassurance: `Réponse sous ${facts.replyHours} h. L'audit est à vous, même si nous ne travaillons jamais ensemble.`,
       // Prefilled into the message when a service card's button is used;
       // {plan} becomes the offer's name.
       offerPrefill: "Intéressé(e) par l'offre {plan}.",
@@ -332,8 +317,8 @@ export const site = {
   },
 
   // /contact — the homepage contact section as a page of its own, followed by
-  // a short FAQ (Figma "Contact — 1440" / "Mobile — Contact"). Its forms land
-  // on /merci and /merci-audit like the homepage's, so leads count the same.
+  // a short FAQ (Figma "Contact — 1440" / "Mobile — Contact"). Its form lands
+  // on /merci like the homepage's, so requests count the same.
   contactPage: {
     seo: {
       title: "Contact : audit + maquette ou appel gratuit",
@@ -362,19 +347,10 @@ export const site = {
   // /merci — where the contact form lands after a successful send. Each view
   // of it is one lead in Vercel Analytics, so nothing else should link here.
   thanks: {
-    title: "Message reçu",
-    body: `Merci. Nous revenons vers vous sous ${facts.replyHours} h. Pour en parler de vive voix, choisissez directement un créneau d'appel de ${facts.callMinutes} minutes :`,
+    title: "Demande reçue",
+    body: `Merci. Nous revenons vers vous sous ${facts.replyHours} h. Si vous avez laissé votre site, l'audit arrive sous ${days(facts.auditDays)} et la maquette sous ${days(facts.draftDays)}. Pour en parler de vive voix, choisissez un créneau d'appel de ${facts.callMinutes} minutes :`,
     bookingLabel: "Choisir mon créneau maintenant",
     nextCta: { label: "Voir notre étude de cas", href: `/#${ids.caseStudy}` },
-  },
-
-  // /merci-audit — where the audit form lands. A page of its own so audit
-  // requests and contact leads are counted apart in Vercel Analytics; same
-  // rules as /merci (noindex, out of the sitemap, linked from nowhere).
-  auditThanks: {
-    title: "Demande d'audit reçue",
-    body: `Merci. Votre audit arrive par email sous ${days(facts.auditDays)}, la maquette de votre page d'accueil sous ${days(facts.draftDays)}. Si les ${facts.auditsPerWeek} audits de la semaine sont déjà pris, nous vous écrivons tout de suite avec une date.`,
-    nextCta: { label: "Voir nos réalisations", href: `/#${ids.caseStudy}` },
   },
 
   footer: {
