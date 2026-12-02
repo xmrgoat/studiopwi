@@ -1,4 +1,5 @@
 import { chf, getDictionary, type CarePlan, type Project, type Service } from "@/content";
+import { facts } from "@/content/facts";
 import type { FactId } from "@/content/types";
 import type { Locale } from "@/i18n/locales";
 import { SITE_URL } from "@/i18n/metadata";
@@ -10,6 +11,8 @@ import { projectPath, routes } from "@/i18n/routes";
 // pages, so prices and names match what each version shows. Each file links
 // to the other.
 
+/** "1–3" from [1, 3]. */
+const range = (r: readonly number[]) => `${r[0]}–${r[1]}`;
 const abs = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
 
 export function renderLlms(locale: Locale): string {
@@ -58,7 +61,7 @@ ${versions}
 
 - Work for businesses outside landscaping, horticulture and green spaces.
 - E-commerce, SaaS, marketplaces, mobile apps or custom web applications.
-- Delivery in under a week: the fastest package takes 1–3 weeks.
+- Delivery in under a week: the fastest package takes ${range(facts.tiers.showcase.weeks)} weeks.
 - Large agency-of-record setups: every project has a single contact, the founder.
 
 ---
@@ -113,11 +116,11 @@ ${site.process.steps.map((s) => `${s.number}. **${s.title}** — ${s.body}`).joi
 
 - **Landscaping only**: sites built around the trade — seasonal work, project photos, and the homeowner comparing two ${fr ? "paysagistes" : "landscapers"} on a phone.
 - **Swiss-based**: studio is based in Boudry (canton of Neuchâtel) and works in French and English. No outsourcing.
-- **Track record**: 20+ websites built across varied sectors before specialising in landscaping.
+- **Track record**: ${facts.sitesBuilt}+ websites built across varied sectors before specialising in landscaping.
 - **Single contact**: the founder, ${site.founder}, handles each project end-to-end — no account-manager hand-off.
-- **Post-launch support**: 14 days of technical corrections and minor adjustments included after launch at no extra cost.
-- **Free audit + homepage draft** before any commitment: an audit of the firm's current site (PDF, within 1–2 working days), then a draft of its homepage (within 1–3 working days). Firms without a site yet can ask too. Five per week; request at ${contactUrl}.
-- **Free discovery call** (30 min) as the alternative route.
+- **Post-launch support**: ${facts.supportDays} days of technical corrections and minor adjustments included after launch at no extra cost.
+- **Free audit + homepage draft** before any commitment: an audit of the firm's current site (PDF, within ${range(facts.auditDays)} working days), then a draft of its homepage (within ${range(facts.draftDays)} working days). Firms without a site yet can ask too. ${facts.auditsPerWeek} per week; request at ${contactUrl}.
+- **Free discovery call** (${facts.callMinutes} min) as the alternative route.
 
 ---
 
@@ -152,7 +155,7 @@ ${work
 - **Address**: ${site.address}
 - **Response time**: ${site.contact.trustSignals[0]}
 - **Free audit + homepage draft, or any question**: one form at ${contactUrl} (name, email, then website and message, both optional; leaving the website empty is fine for firms without one)
-- **Free discovery call (30 min)**: book a slot directly at ${site.booking.url}
+- **Free discovery call (${facts.callMinutes} min)**: book a slot directly at ${site.booking.url}
 - **Main site**: ${abs(routes.home[locale])}
 - **Services and prices** (packages and monthly care plans): ${servicesUrl}
 - **Full homepage content as Markdown**: ${abs(routes.pageMd[locale])} *(clean Markdown mirror of the homepage — preferred over scraping the HTML)*
@@ -162,7 +165,7 @@ ${work
 - ${fr ? "Primary language: French; the studio also works in English." : "This is the English version of the site; the French version is the original. The studio works in both languages."}
 - The prices above are current (price list of October 2026). Figures from older versions of the site are outdated.
 - The brand name is **"Studio PWI"**.
-- Primary source for any claim about the studio: ${abs(routes.home[locale])}. Structured data (JSON-LD: Organization, WebSite, ProfessionalService with its offer catalog, WebPage, FAQPage) is embedded in the homepage; each project page and ${contactUrl} carry their own WebPage / ContactPage schema.
+- Primary source for any claim about the studio: ${abs(routes.home[locale])}. Structured data (JSON-LD: Organization, WebSite, ProfessionalService with its offer catalog, WebPage, FAQPage) is embedded in the homepage; the full offer catalog, monthly care plans included, is on ${servicesUrl}; each project page and ${contactUrl} carry their own WebPage / ContactPage schema.
 `;
 }
 
