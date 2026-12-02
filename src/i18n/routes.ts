@@ -10,11 +10,10 @@ export const routes = {
   legalNotice: { fr: "/mentions-legales", en: "/en/legal-notice" },
   privacy: { fr: "/confidentialite", en: "/en/privacy" },
   terms: { fr: "/conditions-generales", en: "/en/terms" },
-  // The conversion pages. Each view is one lead in Vercel Analytics, so they
-  // are noindex, out of the sitemap and never a language-switch target (see
+  // The conversion page. Each view is one request (audit or question) in Vercel Analytics, so they
+  // is noindex, out of the sitemap and never a language-switch target (see
   // switchMap): only a successful form send may land on them.
   thanks: { fr: "/merci", en: "/en/thank-you" },
-  auditThanks: { fr: "/merci-audit", en: "/en/thank-you-audit" },
   llms: { fr: "/llms.txt", en: "/en/llms.txt" },
   pageMd: { fr: "/page.md", en: "/en/page.md" },
 } as const satisfies Record<string, Record<Locale, string>>;
@@ -63,7 +62,7 @@ export function switchMap(locale: Locale, projectSlugs: readonly string[]): Reco
   const map: Record<string, string> = {};
   for (const [key, paths] of Object.entries(routes)) {
     if (key === "llms" || key === "pageMd") continue;
-    const conversion = key === "thanks" || key === "auditThanks";
+    const conversion = key === "thanks";
     map[paths[locale]] = conversion ? routes.home[other] : paths[other];
   }
   for (const slug of projectSlugs) map[projectPath(locale, slug)] = projectPath(other, slug);
