@@ -60,7 +60,7 @@ export default function ContactForm({ locale, copy: f, tier: initialTier, source
       setTier(offer.id);
       const box = messageRef.current;
       if (box && (box.value === "" || box.value === prefill)) {
-        prefill = `${f.offerPrefill} ${offer.title}.\n\n`;
+        prefill = `${f.offerPrefill.replace("{plan}", offer.title)}\n\n`;
         box.value = prefill;
       }
     };
