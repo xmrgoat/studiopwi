@@ -18,8 +18,9 @@ type Page = {
 // (and x-default, French) as xhtml:link alternates, the same hreflang the
 // pages declare. Never the thank-you pages: they are noindex conversions.
 const pages: Page[] = [
-  { paths: routes.home, lastModified: "2026-11-20", changeFrequency: "monthly", priority: 1 },
-  { paths: routes.contact, lastModified: "2026-11-20", changeFrequency: "monthly", priority: 0.8 },
+  { paths: routes.home, lastModified: "2026-12-02", changeFrequency: "monthly", priority: 1 },
+  { paths: routes.services, lastModified: "2026-12-02", changeFrequency: "monthly", priority: 0.9 },
+  { paths: routes.contact, lastModified: "2026-12-02", changeFrequency: "monthly", priority: 0.8 },
   ...projectSlugs.map((slug) => ({
     paths: projectPaths(slug),
     lastModified: "2026-11-20",
