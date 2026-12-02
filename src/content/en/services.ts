@@ -131,6 +131,27 @@ export const services = {
     cta: { label: "Start my project", href: "#contact" },
   },
 
+  careLink: {
+    lead: "What happens after launch?",
+    label: "See our monthly care plans",
+  },
+
+  page: {
+    seo: {
+      title: "Services and Prices: Websites for Landscapers",
+      description: `Three fixed-price packages, from ${chf(t.showcase.price, "en")} to ${chf(t.partnership.price, "en")}, plus monthly care from ${chf(c["care-essentiel"].price, "en")} a month. For landscapers in Switzerland.`,
+    },
+    faq: {
+      questions: [
+        "How does payment work?",
+        "Who takes care of hosting?",
+        "What about the domain name?",
+        "Can I edit my website myself?",
+      ],
+      more: { label: "See all questions", href: "/en#faq" },
+    },
+  },
+
   schema: {
     tierName: (title: string) => `${title} plan — website for landscapers`,
     tierType: "Website design",
