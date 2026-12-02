@@ -67,6 +67,15 @@ export default function SmoothScroll() {
           behavior: prefersReducedMotion() ? "auto" : "smooth",
         });
       }
+      // preventDefault also cancels what a native anchor does for keyboard
+      // and screen-reader users: moving focus to the target and updating the
+      // URL. Without this, "Recevoir mon audit…" scrolled to the form while
+      // the next Tab went back to the top of the page (WCAG 2.4.3).
+      if (!el.hasAttribute("tabindex") && !el.matches("a, button, input, select, textarea")) {
+        el.setAttribute("tabindex", "-1");
+      }
+      el.focus({ preventScroll: true });
+      history.pushState(null, "", anchor.getAttribute("href"));
     };
     document.addEventListener("click", onAnchorClick);
 
