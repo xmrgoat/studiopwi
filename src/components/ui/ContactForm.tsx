@@ -17,6 +17,7 @@ type Field = { label: string; placeholder: string };
 export type ContactFormCopy = {
   name: Field;
   email: Field;
+  site: Field;
   message: Field;
   submit: string;
   reassurance: string;
@@ -76,6 +77,7 @@ export default function ContactForm({ locale, copy: f, tier: initialTier, source
     const payload = {
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
+      site: String(formData.get("site") ?? ""),
       message: String(formData.get("message") ?? ""),
       tier,
       source,
@@ -115,16 +117,17 @@ export default function ContactForm({ locale, copy: f, tier: initialTier, source
       <div className={styles.skeleton} aria-busy="true" aria-label={f.sending}>
         <div className={styles.skeletonField} />
         <div className={styles.skeletonField} />
+        <div className={styles.skeletonField} />
         <div className={`${styles.skeletonField} ${styles.skeletonTextarea}`} />
         <div className={styles.skeletonBtn} />
       </div>
     );
   }
 
-  // Kept to the minimum a reply needs: nom, email, message. The Figma's
-  // téléphone field went once WhatsApp became the quick route; it stays
-  // optional in the API schema (with the old "société" and "site web actuel"),
-  // so nothing breaks for callers that still send it.
+  // The only form on the site (December 2026), kept to what a reply needs:
+  // nom and email, then two optional fields. A site turns the request into
+  // the free audit + homepage draft; an empty one means "no site yet" or just
+  // a question, which the message carries. The lead email says which.
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate>
       <label className={styles.field}>
@@ -152,13 +155,25 @@ export default function ContactForm({ locale, copy: f, tier: initialTier, source
         />
       </label>
 
+      {/* type="text", not "url": "monsite.ch" without https:// is how people
+          write it. */}
+      <label className={styles.field}>
+        <span className={styles.label}>{f.site.label}</span>
+        <input
+          type="text"
+          name="site"
+          maxLength={300}
+          inputMode="url"
+          autoComplete="url"
+          placeholder={f.site.placeholder}
+        />
+      </label>
+
       <label className={styles.field}>
         <span className={styles.label}>{f.message.label}</span>
         <textarea
           ref={messageRef}
           name="message"
-          required
-          minLength={10}
           maxLength={4000}
           rows={5}
           placeholder={f.message.placeholder}
