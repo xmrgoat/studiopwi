@@ -8,8 +8,8 @@ export const runtime = "nodejs";
 // Shown to the visitor when the send fails, in the form's language, with
 // the address as the way through (there is no other copy of the lead).
 const SEND_FAILED = {
-  fr: "Votre message n'a pas pu être envoyé. Écrivez-nous directement à contact@studiopwi.com.",
-  en: "Your message couldn't be sent. Email us directly at contact@studiopwi.com.",
+  fr: "Votre demande n'a pas pu être envoyée. Écrivez-nous directement à contact@studiopwi.com.",
+  en: "Your request couldn't be sent. Email us directly at contact@studiopwi.com.",
 } as const;
 
 export async function POST(req: NextRequest) {
@@ -52,9 +52,9 @@ export async function POST(req: NextRequest) {
   const emailResult = await sendLeadNotification({
     name: parsed.data.name,
     email: parsed.data.email,
-    phone: parsed.data.phone,
-    company: parsed.data.company,
+    site: parsed.data.site,
     message: parsed.data.message,
+    phone: parsed.data.phone,
     tier: parsed.data.tier,
     source: parsed.data.source,
     locale: parsed.data.locale,
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
     console.error("Resend error — LEAD NOT DELIVERED", emailResult.error, {
       name: parsed.data.name,
       email: parsed.data.email,
-      phone: parsed.data.phone,
+      site: parsed.data.site,
       message: parsed.data.message,
     });
     return NextResponse.json(
