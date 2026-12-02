@@ -30,17 +30,17 @@ All visible copy lives in typed dictionaries, one folder per language:
 - [`src/content/types.ts`](src/content/types.ts) derives `SiteCopy` etc. from the French files (`DeepWiden`), and every English file `satisfies` it — a key added in one language and not the other fails `tsc`.
 - [`src/content/index.ts`](src/content/index.ts) — `getDictionary(locale)`, `getProject(locale, slug)`, `projectSlugs`, `chf()` (fr `CHF 2'600`, en `CHF 2,600`). It throws if the two languages list different projects.
 
-Sections take a `locale` prop and read `getDictionary(locale)`; copy changes never go in component JSX. Client components (`HeaderBar`, `ContactForm`, `AuditForm`) receive only the strings they render, as props, so a dictionary never ships to the browser. **The SEO routes read the same files** — `sitemap.ts`, `manifest.ts`, the OG cards, `llms.txt`, `page.md` and `components/seo/JsonLd.tsx`. Editing a copy file cascades to OG cards, JSON-LD, the AI briefs and the Markdown mirrors. Don't duplicate constants across files.
+Sections take a `locale` prop and read `getDictionary(locale)`; copy changes never go in component JSX. Client components (`HeaderBar`, `ContactForm`) receive only the strings they render, as props, so a dictionary never ships to the browser. **The SEO routes read the same files** — `sitemap.ts`, `manifest.ts`, the OG cards, `llms.txt`, `page.md` and `components/seo/JsonLd.tsx`. Editing a copy file cascades to OG cards, JSON-LD, the AI briefs and the Markdown mirrors. Don't duplicate constants across files.
 
 ### Two languages: French at `/`, English at `/en` (November 2026)
 
 The site is **French (fr-CH) first, targeting Swiss landscapers**, with a full English version (`en`, Open Graph `en_US`) under `/en`. French URLs have no prefix and must never move. English copy is **adapted, not translated** (grade-8 English, "quote" for "devis"; plan names Launch / Growth / Business and Care Essential / Care Pro / Retainer); the facts must stay identical, which `facts.ts` enforces. Don't mix languages inside one page.
 
-- **Routing**: two root layouts in route groups, `app/(fr)/layout.tsx` and `app/(en)/layout.tsx`, each rendering [`RootShell`](src/components/layout/RootShell.tsx) with its `<html lang>` (`fr-CH` / `en`). French pages live in `app/(fr)/…`, English in `app/(en)/en/…`; the route files are thin wrappers around `components/pages/*` (`HomePage`, `ContactPage`, `ThanksPage`, `NotFoundView`) and `components/project/ProjectPage`. Every path, in both languages, is in [`src/i18n/routes.ts`](src/i18n/routes.ts) — legal pages `/en/legal-notice`, `/en/privacy`, `/en/terms`; thank-you pages `/en/thank-you`, `/en/thank-you-audit`. English anchor ids differ (`#case-study`, `#about`, `#process`) and come from `site.ids`.
+- **Routing**: two root layouts in route groups, `app/(fr)/layout.tsx` and `app/(en)/layout.tsx`, each rendering [`RootShell`](src/components/layout/RootShell.tsx) with its `<html lang>` (`fr-CH` / `en`). French pages live in `app/(fr)/…`, English in `app/(en)/en/…`; the route files are thin wrappers around `components/pages/*` (`HomePage`, `ContactPage`, `ThanksPage`, `NotFoundView`) and `components/project/ProjectPage`. Every path, in both languages, is in [`src/i18n/routes.ts`](src/i18n/routes.ts) — legal pages `/en/legal-notice`, `/en/privacy`, `/en/terms`; thank-you page `/en/thank-you`. English anchor ids differ (`#case-study`, `#about`, `#process`) and come from `site.ids`.
 - **No browser-language redirect.** The visible switcher is the only way across: "EN"/"FR" in the bar from 1024px (`.lang`, a 44px target before the CTA) and "English version"/"Version française" as the last drawer row on phones (the 360px bar has no room). It is a plain `<a>` with `hrefLang`/`lang` to the same page in the other language (`switchMap`); from a thank-you page it goes to the other homepage, so the counters stay clean.
 - **Metadata**: [`src/i18n/metadata.ts`](src/i18n/metadata.ts). `rootMetadata(locale)` in each layout (no alternates, so a page that forgets can't inherit the homepage canonical); `pageMetadata()` on every indexable page gives a self-referencing www canonical, hreflang `fr`/`en`/`x-default`→French, and full OG/Twitter cards with `og:locale` + `og:locale:alternate`. English titles ≤60 characters, descriptions ≤155.
 - **404s**: unmatched URLs get [`app/global-not-found.tsx`](src/app/global-not-found.tsx) (`experimental.globalNotFound` in `next.config.ts`), French with a `lang="en"` "Back to home" link to `/en`. An `/en/[...rest]` catch-all calling `notFound()` was tried for an English 404: Next 15.5 doesn't catch it under a route-group root layout and serves a blank `__next_error__` document, so don't add one.
-- **Analytics**: leads are `/merci` + `/en/thank-you`; audit requests are `/merci-audit` + `/en/thank-you-audit`.
+- **Analytics**: every request (audit or question) is a view of `/merci` + `/en/thank-you`. The audit thank-you pages were retired with the second form in December 2026.
 - The Figma file mirrors the switcher (Header desktop variants, `Language` text property; Mobile Menu, `Language label`). It has no English page frames: English copy lives in the code only.
 
 ### Motion: CSS only, plus Lenis — GSAP is gone
@@ -118,25 +118,24 @@ contact address as a fallback. Don't soften either back to a silent success.
 leads). On a successful send the form `router.push`es to
 [`src/app/(fr)/merci/page.tsx`](src/app/(fr)/merci/page.tsx) instead
 of swapping in a panel, so every `/merci` page view in Vercel Analytics is one
-lead (custom events would need a paid Vercel plan; page views don't). Keep it
+request, audit or question alike (custom events would need a paid Vercel plan;
+page views don't; the email subject tells the two apart). Keep it
 `noindex`, out of the sitemap, and unlinked from anywhere else on the site — any
 other way in inflates the count. Its copy is `site.thanks`.
 
-**Both forms send `locale`** (`fr`/`en`). The API routes read it first
-(`requestLocale`), validate with that language's schema
-(`contactSchemaFor` / `auditSchemaFor`, so field errors come back in the
-visitor's language) and answer a failed send in that language. The emails stay
+**The form sends `locale`** (`fr`/`en`). The API route reads it first
+(`requestLocale`), validates with that language's schema
+(`contactSchemaFor`, so field errors come back in the visitor's language) and answer a failed send in that language. The emails stay
 in French for the owner, with a `Langue : EN` line and " (EN)" in the subject
 for English leads.
 
-**The free audit has its own pipe** (November 2026): [`ui/AuditForm`](src/components/ui/AuditForm.tsx)
-(nom, entreprise, site — free text — or a "Pas encore de site" checkbox that
-disables the field, then email)
-→ [`/api/audit`](src/app/api/audit/route.ts) (`auditSchemaFor`, `sendAuditRequest`,
-subject "Demande d'audit — …", same 502-on-failure rule) →
-[`/merci-audit`](src/app/(fr)/merci-audit/page.tsx) (English: `/en/thank-you-audit`), which counts audit requests apart
-from `/merci` under the same rules (noindex, no sitemap, linked from nowhere).
-Copy: `site.audit`, `site.auditThanks`.
+**One form, one pipe** (December 2026, replacing the separate audit form,
+`/api/audit` and `/merci-audit`): [`ui/ContactForm`](src/components/ui/ContactForm.tsx)
+(nom, email, then site — free text — and message, both optional) →
+[`/api/contact`](src/app/api/contact/route.ts) → `sendLeadNotification`, which
+titles the email "Demande d'audit — nom (site)" when a site is given and
+"Nouveau lead — nom" when not → `/merci`. An empty site means "no site yet"
+or just a question. Copy: `site.contact.form`, `site.thanks`.
 
 Schemas live in [`src/lib/validation.ts`](src/lib/validation.ts); rate-limit
 bucket in [`src/lib/rateLimit.ts`](src/lib/rateLimit.ts) (in-memory — on
@@ -176,11 +175,11 @@ The user wants **a commit and push to `origin/main` after every individual file 
 
 - **Prices are shown, and must stay in lockstep.** Since the October 2026 price list, the service cards show fixed prices (Lancement CHF 1'200, Croissance 2'600, Entreprise 5'200) plus the monthly Care plans, all from `facts.ts` (English: Launch, Growth, Business; `CHF 1,200` with a comma). The Offer JSON-LD, both llms.txt and both page.md read the same numbers. Offer price markup is only permitted for prices visible on the page — never put a price in structured data that the cards don't show. The à la carte list stays off the site by choice.
 - **The FAQ is back (October 2026)**, as `site.faq` rendered by `sections/Faq.tsx` (native `<details>`, zero JS) between Notre démarche and Contact. `FaqLd` mirrors `site.faq` item for item — never add a question to the markup that the page doesn't show. The answers restate the price list (hosting is the client's, at Vercel or Infomaniak, managed by the studio; the client owns site and domain).
-- **The free audit + homepage draft leads the contact section** (November 2026). A homepage audit *section* was built and then removed at the owner's request; the offer now lives in `Contact` instead: the audit form heads the form column ("Audit + maquette gratuits", copy in `site.audit.form`), the general form follows under "Une autre question ?" (`site.contact.generalTitle`), and the call is the second path, "Vous préférez en parler ?" (Calendly, WhatsApp). Don't turn it back into a form-or-call choice. The rest of `site.audit` (deliverables, example, draft image) is unused, kept for a future showcase. Its example is a real audit **anonymised because the audited firm has not agreed to appear**: never add its name, town, founding year, phone, logo or photos until the owner says it agreed.
-- **Every CTA makes one promise: the free audit + homepage draft** (November 2026, replacing the free call, which is now the second path in the contact section). Section buttons read `site.callCta` ("Recevoir mon audit + maquette gratuits") — except the case study ("Discuter de mon projet"), the service cards and the single button under the monthly care plans (`services.care.cta`, both "Commencer mon projet"), worded for their section by the owner's choice — and all go to `#contact`, where the audit form comes first and the call can be booked on Calendly (`site.booking.url`). The header carries a compact "Audit gratuit" button at every breakpoint (`site.headerCta`; the full label would not fit the bar on 360px phones). **The reply promise is 24 h** (trust signals, form reassurance, /merci, meta description): the owner keeps it, weekends included. Service-card buttons pass their tier through `data-offer` (Button's `offer` prop); ContactForm reads it on click, prefills the message and sends the tier with the lead.
-- **WhatsApp is a quiet third route, never a CTA** (October 2026). `site.whatsapp` (WhatsApp Business, +41 77 267 33 24) renders as a text link under the Calendly route in the contact section, a link in the mobile drawer, and the number in the footer; JSON-LD `telephone`, llms.txt and page.md read the same value. No floating bubble, no WhatsApp green (it sits beside the accent and reads as a second CTA): the glyph is masked to ink. It stays out of the header bar because 360–390px phones have only 10–16px spare there. WhatsApp clicks are not counted in Analytics; only `/merci` is.
-- **The general form is nom, email, message only** (placeholder "Que souhaitez-vous améliorer ?"). The phone field was dropped when WhatsApp arrived; `phone` stays optional in the API schema.
-- **Click-to-call is wired but off**: `site.phone` is `null` until the owner confirms a number; setting it shows a phone button in the mobile header and a "Ou appelez-nous" line in the contact section. The form's phone placeholder is not that number.
+- **The contact section has one form** (December 2026, the owner's call: "remove as much noise as possible"). It is headed "Audit + maquette gratuits" (`site.contact.form.title`) over a one-line lead; the site field is labelled "Votre site (si vous en avez un)" and the message "Message (facultatif)". There is no Entreprise field, no "Pas encore de site" checkbox and no second "Une autre question ?" form: don't bring any of them back. The call is one quiet line beside the form, "Vous préférez en parler ? Réserver un appel · Écrire sur WhatsApp" (`site.contact.call`). `site.audit` (deliverables, example, draft image) is unused, kept for a future showcase. Its example is a real audit **anonymised because the audited firm has not agreed to appear**: never add its name, town, founding year, phone, logo or photos until the owner says it agreed.
+- **Every CTA makes one promise: the free audit + homepage draft** (November 2026, replacing the free call, which is now the second path in the contact section). Section buttons read `site.callCta` ("Recevoir mon audit + maquette gratuits") — except the case study ("Discuter de mon projet"), the service cards and the single button under the monthly care plans (`services.care.cta`, both "Commencer mon projet"), worded for their section by the owner's choice — and all go to `#contact`, where the one form asks for the audit and the call can be booked on Calendly (`site.booking.url`). The header carries a compact "Audit gratuit" button at every breakpoint (`site.headerCta`; the full label would not fit the bar on 360px phones). **The reply promise is 24 h** (trust signals, form reassurance, /merci, meta description): the owner keeps it, weekends included. Service-card buttons pass their tier through `data-offer` (Button's `offer` prop); ContactForm reads it on click, prefills the message and sends the tier with the lead.
+- **WhatsApp is a quiet third route, never a CTA** (October 2026). `site.whatsapp` (WhatsApp Business, +41 77 267 33 24) renders as a text link beside "Réserver un appel" on the contact section's call line, a link in the mobile drawer, and the number in the footer; JSON-LD `telephone`, llms.txt and page.md read the same value. No floating bubble, no WhatsApp green (it sits beside the accent and reads as a second CTA): the glyph is masked to ink. It stays out of the header bar because 360–390px phones have only 10–16px spare there. WhatsApp clicks are not counted in Analytics; only `/merci` is.
+- **No phone field on the form.** It was dropped when WhatsApp arrived; `phone` stays optional in the API schema.
+- **Click-to-call is wired but off**: `site.phone` is `null` until the owner confirms a number; setting it shows a phone button in the mobile header and a "Ou appelez-nous" line in the contact section.
 - `site.footer.legal` keeps a **Conditions générales** link the Figma omits, so `/conditions-generales` isn't orphaned.
 - `next lint` deprecation warning is upstream noise; do not migrate to the ESLint CLI without being asked.
 - `force-static` is set on the AI-facing routes (`llms.txt`, `page.md`) but not on `robots.ts` / `sitemap.ts`. Both work either way.
