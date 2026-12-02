@@ -7,6 +7,8 @@ import Button from "./Button";
 import styles from "./ContactForm.module.css";
 
 type Status = "idle" | "submitting" | "error";
+/** A field the server rejected (fixable in place) or a send that failed (offer the address). */
+type FormError = { message: string; send: boolean };
 
 type Tier = "showcase" | "growth" | "partnership";
 
@@ -42,7 +44,7 @@ type Props = {
 export default function ContactForm({ locale, copy: f, tier: initialTier, source = "direct" }: Props) {
   const router = useRouter();
   const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<FormError | null>(null);
   const [tier, setTier] = useState<Tier | undefined>(initialTier);
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
@@ -85,43 +87,41 @@ export default function ContactForm({ locale, copy: f, tier: initialTier, source
       website: String(formData.get("website") ?? ""),
     };
 
+    // The form stays mounted while sending (December 2026: it used to swap
+    // in a skeleton, which threw away everything typed whenever a send
+    // failed). Only the button changes, to "sending" and disabled.
+    let res: Response;
     try {
-      const res = await fetch("/api/contact", {
+      res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) {
-        const body = (await res.json().catch(() => null)) as {
-          error?: string;
-          issues?: { fieldErrors?: Record<string, string[]> };
-        } | null;
-        const fieldErrors = body?.issues?.fieldErrors;
-        const firstFieldError = fieldErrors
-          ? Object.values(fieldErrors).flat()[0]
-          : null;
-        throw new Error(firstFieldError ?? body?.error ?? f.error);
-      }
-      // A page, not an in-place panel: each view of /merci (or, in English,
-      // /en/thank-you) is a lead in Vercel Analytics. The skeleton stays up
-      // until the route swaps in.
-      router.push(f.thanksHref);
-    } catch (err) {
+    } catch {
       setStatus("error");
-      setError(err instanceof Error && err.message ? err.message : f.error);
+      setError({ message: f.error, send: true });
+      return;
     }
-  }
-
-  if (status === "submitting") {
-    return (
-      <div className={styles.skeleton} aria-busy="true" aria-label={f.sending}>
-        <div className={styles.skeletonField} />
-        <div className={styles.skeletonField} />
-        <div className={styles.skeletonField} />
-        <div className={`${styles.skeletonField} ${styles.skeletonTextarea}`} />
-        <div className={styles.skeletonBtn} />
-      </div>
-    );
+    if (res.ok) {
+      // A page, not an in-place panel: each view of /merci (or, in English,
+      // /en/thank-you) is a lead in Vercel Analytics. The button stays on
+      // "sending" until the route swaps in.
+      router.push(f.thanksHref);
+      return;
+    }
+    setStatus("error");
+    if (res.status === 422) {
+      // A field to correct: the server's message, in the form's language.
+      const body = (await res.json().catch(() => null)) as {
+        issues?: { fieldErrors?: Record<string, string[]> };
+      } | null;
+      const first = Object.values(body?.issues?.fieldErrors ?? {}).flat()[0];
+      setError({ message: first ?? f.error, send: !first });
+      return;
+    }
+    // 502 (the email didn't go), 429 (rate limit) or anything else: the
+    // request is lost, so always the localized message plus the address.
+    setError({ message: f.error, send: true });
   }
 
   // The only form on the site (December 2026), kept to what a reply needs:
@@ -129,7 +129,9 @@ export default function ContactForm({ locale, copy: f, tier: initialTier, source
   // the free audit + homepage draft; an empty one means "no site yet" or just
   // a question, which the message carries. The lead email says which.
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate>
+    // No noValidate: the browser checks the required name and the email's
+    // shape first, in the visitor's language, before anything is sent.
+    <form className={styles.form} onSubmit={onSubmit} aria-busy={status === "submitting"}>
       <label className={styles.field}>
         <span className={styles.label}>{f.name.label}</span>
         <input
@@ -187,20 +189,25 @@ export default function ContactForm({ locale, copy: f, tier: initialTier, source
       </label>
 
       {/* With no database behind the form, a failed send means the enquiry is
-          gone — so the error always offers the mail address as a way through
-          rather than just reporting failure. */}
+          gone — so that error always offers the mail address as a way through
+          rather than just reporting failure. A field error doesn't need it. */}
       {error && (
         <p className={styles.error} role="alert">
-          {error}{" "}
-          <a className={styles.errorLink} href={`mailto:${f.contactEmail}`}>
-            {f.contactEmail}
-          </a>
+          {error.message}
+          {error.send && (
+            <>
+              {" "}
+              <a className={styles.errorLink} href={`mailto:${f.contactEmail}`}>
+                {f.contactEmail}
+              </a>
+            </>
+          )}
         </p>
       )}
 
       <div className={styles.submit}>
-        <Button type="submit" fullWidth>
-          {f.submit}
+        <Button type="submit" fullWidth disabled={status === "submitting"}>
+          {status === "submitting" ? f.sending : f.submit}
         </Button>
         <p className={styles.reassurance}>{f.reassurance}</p>
       </div>
