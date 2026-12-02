@@ -76,7 +76,9 @@
   font-weight: var(--fw-medium);
 }
 
+/* The question on its own line, the two links side by side under it. */
 .callLead {
+  flex-basis: 100%;
   font-weight: var(--fw-bold);
 }
 
