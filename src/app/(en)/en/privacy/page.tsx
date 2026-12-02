@@ -50,45 +50,26 @@ export default function PrivacyPage() {
       <h2>2. Personal data we collect</h2>
 
       <h3>Contact form</h3>
-      <p>When you send a request through our contact form, we collect:</p>
-      <ul>
-        <li>
-          <strong>First and last name</strong> — to identify the request
-        </li>
-        <li>
-          <strong>Email address</strong> — to reply to you
-        </li>
-        <li>
-          <strong>Message</strong>
-        </li>
-        <li>
-          <strong>IP address</strong> — used briefly to limit the number of sends and prevent
-          abuse. It is not stored.
-        </li>
-      </ul>
-
-      <h3>Audit and mockup request</h3>
       <p>
-        When you ask for the free audit of your website and a mockup of your homepage, we
-        collect:
+        When you send a request through our contact form, including a request for the free
+        audit of your website and a mockup of your homepage, we collect:
       </p>
       <ul>
         <li>
           <strong>First and last name</strong> — to identify the request
         </li>
         <li>
-          <strong>Company name</strong> — to find your Google listing and prepare the audit
+          <strong>Email address</strong> — to reply to you and send you the audit and the mockup
         </li>
         <li>
-          <strong>Your website address</strong>, or the fact that you don&apos;t have one yet —
-          the site to review
+          <strong>Your website address</strong>, if you give it — the site to review
         </li>
         <li>
-          <strong>Email address</strong> — to send you the audit and the mockup
+          <strong>Message</strong>, if you write one
         </li>
         <li>
-          <strong>IP address</strong> — used briefly to limit the number of sends, as for the
-          contact form. It is not stored.
+          <strong>IP address</strong> — used briefly to limit the number of sends and prevent
+          abuse. It is not stored.
         </li>
       </ul>
 
