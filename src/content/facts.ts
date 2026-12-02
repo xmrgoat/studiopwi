@@ -33,8 +33,8 @@ export const facts = {
   bookingUrl: "https://calendly.com/contact-studiopwi/30min",
 
   // The label doubles as the icon key (lowercased → data-icon in Footer).
-  // TODO(jp): the LinkedIn URL is a guess at the company page slug — confirm
-  // or replace before launch. Facebook and Instagram are the owner's own.
+  // All three are the studio's own profiles (the LinkedIn company page was
+  // confirmed live on 2026-12-02).
   // The JSON-LD sameAs list is read from here.
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/studiopwi" },
