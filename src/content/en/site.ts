@@ -78,7 +78,7 @@ export const site = {
   headerCta: { label: "Free audit", href: `#${ids.contact}` },
   nav: [
     { label: "About", href: `#${ids.about}` },
-    { label: "Services", href: `#${ids.services}` },
+    { label: "Services", href: "/en/services" },
     { label: "Our work", menu: "projects" },
     { label: "Contact", href: "/en/contact" },
   ],
@@ -299,7 +299,7 @@ export const site = {
     nav: [
       { label: "Home", href: `#${ids.main}` },
       { label: "About", href: `#${ids.about}` },
-      { label: "Services", href: `#${ids.services}` },
+      { label: "Services", href: "/en/services" },
       { label: "How we work", href: `#${ids.process}` },
       { label: "Contact", href: "/en/contact" },
     ],
