@@ -33,7 +33,9 @@
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: var(--fs-body);
+  /* Never under 16px: iOS Safari zooms the page into any field smaller than
+     that, and --fs-body is 14px on phones. */
+  font-size: max(1rem, var(--fs-body));
   font-weight: var(--fw-medium);
   line-height: var(--lh-normal);
   transition: border-color var(--duration-fast) var(--ease-out);
@@ -105,39 +107,3 @@
   text-underline-offset: 3px;
 }
 
-/* ── Submitting state ─────────────────────────────── */
-
-.skeleton {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-.skeletonField,
-.skeletonBtn {
-  height: calc(var(--space-6) + var(--space-2));
-  border-radius: var(--radius-action);
-  background: color-mix(in srgb, var(--color-text) 10%, transparent);
-}
-
-.skeletonTextarea {
-  height: 136px;
-}
-
-.skeletonBtn {
-  height: 56px;
-  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .skeletonField,
-  .skeletonBtn {
-    animation: form-pulse 1.4s var(--ease-smooth) infinite;
-  }
-}
-
-@keyframes form-pulse {
-  50% {
-    opacity: 0.5;
-  }
-}
