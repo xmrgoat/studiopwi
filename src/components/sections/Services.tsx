@@ -78,6 +78,9 @@ export default function Services({ locale, page = false }: { locale: Locale; pag
                 offer={tier.id}
               >
                 {tier.cta.label}
+                {/* Three identical labels read alike in a screen reader's
+                    link list; the package name tells them apart. */}
+                <span className="sr-only"> — {tier.title}</span>
               </Button>
             </div>
           </Reveal>
