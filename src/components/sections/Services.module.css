@@ -394,6 +394,14 @@
   .page .intro {
     animation: intro-in var(--duration-reveal) var(--ease-out) 0.15s backwards;
   }
+
+  /* There the plan names are h2s, which Reveal would wipe in like a section
+     heading. They ride in with their card instead, as on the homepage (the
+     extra class outranks Reveal's `.reveal[data-inview] h2`). */
+  .cards .card .title {
+    clip-path: none;
+    animation: none;
+  }
 }
 
 @keyframes title-rise {
