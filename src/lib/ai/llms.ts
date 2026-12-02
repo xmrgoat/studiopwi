@@ -11,7 +11,6 @@ import { projectPath, routes } from "@/i18n/routes";
 // to the other.
 
 const abs = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
-const anchor = (locale: Locale, id: string) => `${SITE_URL}${locale === "fr" ? "/" : routes.home.en}#${id}`;
 
 export function renderLlms(locale: Locale): string {
   const { site, services, cases, ui } = getDictionary(locale);
@@ -21,7 +20,7 @@ export function renderLlms(locale: Locale): string {
   const fact = (p: Project, id: FactId) => p.facts.find((f) => f.id === id)?.value ?? "";
   const money = (n: number) => chf(n, locale);
   const fr = locale === "fr";
-  const servicesUrl = anchor(locale, site.ids.services);
+  const servicesUrl = abs(routes.services[locale]);
   const contactUrl = abs(routes.contact[locale]);
   const businessTier = tiers.find((t) => t.id === "partnership")?.title ?? "";
 
@@ -155,6 +154,7 @@ ${work
 - **Free audit + homepage draft, or any question**: one form at ${contactUrl} (name, email, then website and message, both optional; leaving the website empty is fine for firms without one)
 - **Free discovery call (30 min)**: book a slot directly at ${site.booking.url}
 - **Main site**: ${abs(routes.home[locale])}
+- **Services and prices** (packages and monthly care plans): ${servicesUrl}
 - **Full homepage content as Markdown**: ${abs(routes.pageMd[locale])} *(clean Markdown mirror of the homepage — preferred over scraping the HTML)*
 
 ## Notes
