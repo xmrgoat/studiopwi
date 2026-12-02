@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import { chf, getDictionary } from "@/content";
 import type { Locale } from "@/i18n/locales";
+import Link from "next/link";
+import { routes } from "@/i18n/routes";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
 import styles from "./Services.module.css";
@@ -10,15 +12,33 @@ import styles from "./Services.module.css";
 //
 // Each feature row carries its index as --i, which the stylesheet uses to
 // tick the checks in one after another once the card is in view.
+//
+// Two places (December 2026): the homepage shows the three packages and a
+// link to /services; `page` renders /services, where the headline is the h1
+// (shown on load, never faded: it is the LCP candidate), every heading moves
+// up a level, and the monthly care plans follow the packages.
 const indexed = (i: number) => ({ "--i": i }) as CSSProperties;
-export default function Services({ locale }: { locale: Locale }) {
+export default function Services({ locale, page = false }: { locale: Locale; page?: boolean }) {
   const { services, site, ui } = getDictionary(locale);
+  const Title = page ? "h1" : "h2";
+  const Card = page ? "h2" : "h3";
+  const Plan = page ? "h3" : "h4";
+  const header = (
+    <>
+      <Title className={styles.headline}>{services.headline}</Title>
+      <p className={styles.intro}>{services.intro}</p>
+    </>
+  );
   return (
-    <section className={`section ${styles.section}`} id={site.ids.services}>
-      <Reveal className={`grid ${styles.header}`}>
-        <h2 className={styles.headline}>{services.headline}</h2>
-        <p className={styles.intro}>{services.intro}</p>
-      </Reveal>
+    <section
+      className={`section ${styles.section} ${page ? styles.page : ""}`}
+      id={site.ids.services}
+    >
+      {page ? (
+        <div className={`grid ${styles.header}`}>{header}</div>
+      ) : (
+        <Reveal className={`grid ${styles.header}`}>{header}</Reveal>
+      )}
 
       <ul className={`grid ${styles.cards}`}>
         {services.tiers.map((tier, i) => (
@@ -32,7 +52,7 @@ export default function Services({ locale }: { locale: Locale }) {
               <span className={styles.badge}>{services.featuredBadge}</span>
             )}
 
-            <h3 className={styles.title}>{tier.title}</h3>
+            <Card className={styles.title}>{tier.title}</Card>
             <p className={styles.duration}>{tier.duration}</p>
             <p className={styles.price}>{chf(tier.price, locale)}</p>
             <p className={styles.payment}>{tier.payment}</p>
@@ -66,52 +86,62 @@ export default function Services({ locale }: { locale: Locale }) {
 
       <Reveal className={`grid ${styles.footnoteRow}`}>
         <p className={styles.footnote}>{services.reassurance}</p>
+        {!page && (
+          <p className={styles.careLink}>
+            <span className={styles.careLinkLead}>{services.careLink.lead}</span>{" "}
+            <Link href={routes.services[locale]}>{services.careLink.label}</Link>
+          </p>
+        )}
       </Reveal>
 
-      {/* Monthly care plans — lighter than the tier cards: no per-card CTA,
-          one button under the block instead (Figma Services frame).
-          h3 under the section's h2, plan names h4, so no level is skipped. */}
-      <Reveal className={`grid ${styles.careHeader}`}>
-        <h3 className={styles.careHeadline}>{services.care.headline}</h3>
-        <p className={styles.careIntro}>{services.care.intro}</p>
-      </Reveal>
-
-      <ul className={`grid ${styles.careCards}`}>
-        {services.care.plans.map((plan, i) => (
-          <Reveal
-            as="li"
-            key={plan.id}
-            order={i}
-            className={plan.featured ? `${styles.careCard} ${styles.featured}` : styles.careCard}
-          >
-            {plan.featured && (
-              <span className={styles.badge}>{services.featuredBadge}</span>
-            )}
-            <h4 className={styles.careTitle}>{plan.title}</h4>
-            <p className={styles.carePrice}>
-              {chf(plan.price, locale)}
-              <span className={styles.carePeriod}>{ui.perMonth}</span>
-            </p>
-            <ul className={styles.features}>
-              {plan.features.map((feature, j) => (
-                <li key={feature} className={styles.feature} style={indexed(j)}>
-                  <span className={styles.check} aria-hidden="true" />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
+      {page && (
+        <>
+          {/* Monthly care plans — lighter than the tier cards: no per-card
+              CTA, one button under the block instead (Figma Services frame).
+              h2 under the page's h1, plan names h3, so no level is skipped. */}
+          <Reveal className={`grid ${styles.careHeader}`}>
+            <Card className={styles.careHeadline}>{services.care.headline}</Card>
+            <p className={styles.careIntro}>{services.care.intro}</p>
           </Reveal>
-        ))}
-      </ul>
 
-      <Reveal className={`grid ${styles.footnoteRow}`}>
-        <p className={styles.footnote}>{services.care.footnote}</p>
-        <div className={styles.careCta}>
-          <Button href={services.care.cta.href} variant="primary">
-            {services.care.cta.label}
-          </Button>
-        </div>
-      </Reveal>
+          <ul className={`grid ${styles.careCards}`}>
+            {services.care.plans.map((plan, i) => (
+              <Reveal
+                as="li"
+                key={plan.id}
+                order={i}
+                className={plan.featured ? `${styles.careCard} ${styles.featured}` : styles.careCard}
+              >
+                {plan.featured && (
+                  <span className={styles.badge}>{services.featuredBadge}</span>
+                )}
+                <Plan className={styles.careTitle}>{plan.title}</Plan>
+                <p className={styles.carePrice}>
+                  {chf(plan.price, locale)}
+                  <span className={styles.carePeriod}>{ui.perMonth}</span>
+                </p>
+                <ul className={styles.features}>
+                  {plan.features.map((feature, j) => (
+                    <li key={feature} className={styles.feature} style={indexed(j)}>
+                      <span className={styles.check} aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </ul>
+
+          <Reveal className={`grid ${styles.footnoteRow}`}>
+            <p className={styles.footnote}>{services.care.footnote}</p>
+            <div className={styles.careCta}>
+              <Button href={services.care.cta.href} variant="primary">
+                {services.care.cta.label}
+              </Button>
+            </div>
+          </Reveal>
+        </>
+      )}
     </section>
   );
 }
