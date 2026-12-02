@@ -6,18 +6,14 @@ import { getDictionary } from "@/content";
 import type { Locale } from "@/i18n/locales";
 import styles from "./ThanksPage.module.css";
 
-// Where the forms land after a successful send. Each page view is one
-// conversion in Vercel Analytics, so these pages are noindex, out of the
-// sitemap, linked from nowhere else, and never a language-switch target:
-//   contact leads   /merci        /en/thank-you
-//   audit requests  /merci-audit  /en/thank-you-audit
-//
-// The contact page offers the call right away (the lead is in; booking now
-// closes the loop without waiting for the reply). The audit page doesn't:
-// its next step is the audit itself, not a call.
-export default function ThanksPage({ locale, kind }: { locale: Locale; kind: "contact" | "audit" }) {
+// Where the contact form lands after a successful send: /merci, or
+// /en/thank-you in English. Each page view is one request (audit or question)
+// in Vercel Analytics, so the page is noindex, out of the sitemap, linked from
+// nowhere else, and never a language-switch target. It offers the call right
+// away: the request is in, and booking now closes the loop without waiting.
+export default function ThanksPage({ locale }: { locale: Locale }) {
   const { site, ui } = getDictionary(locale);
-  const copy = kind === "contact" ? site.thanks : site.auditThanks;
+  const copy = site.thanks;
 
   return (
     <>
@@ -37,11 +33,9 @@ export default function ThanksPage({ locale, kind }: { locale: Locale; kind: "co
           <h1 className={styles.title}>{copy.title}</h1>
           <p className={styles.body}>{copy.body}</p>
           <div className={styles.ctas}>
-            {kind === "contact" && (
-              <Button href={site.booking.url} variant="primary" external newTabNote={ui.newTab}>
-                {site.thanks.bookingLabel}
-              </Button>
-            )}
+            <Button href={site.booking.url} variant="primary" external newTabNote={ui.newTab}>
+              {copy.bookingLabel}
+            </Button>
             <Link href={copy.nextCta.href} className={styles.back}>
               {copy.nextCta.label}
             </Link>
