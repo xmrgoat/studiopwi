@@ -63,6 +63,13 @@ p {
   border-radius: var(--radius-xs);
 }
 
+/* Sections and <main> take focus from in-page links (SmoothScroll gives
+   them tabindex="-1") so the next Tab starts there. They aren't controls,
+   so no ring around a whole block. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* Skip-to-main link — visible only on keyboard focus.
    First focusable element in <body>, lets keyboard/screen-reader users
    bypass the header and nav. */
