@@ -3,7 +3,7 @@ import ThanksPage from "@/components/pages/ThanksPage";
 import { getDictionary } from "@/content";
 
 // The contact form navigates here after a successful send, so every page view
-// of /merci in Vercel Analytics is one French lead (English: /en/thank-you).
+// of /merci in Vercel Analytics is one French request, audit or question (English: /en/thank-you).
 // Kept out of the index and the sitemap: a search visit would count as a lead.
 export const metadata: Metadata = {
   title: getDictionary("fr").site.thanks.title,
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ThanksPage locale="fr" kind="contact" />;
+  return <ThanksPage locale="fr" />;
 }
