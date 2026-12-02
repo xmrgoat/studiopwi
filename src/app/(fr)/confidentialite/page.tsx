@@ -49,51 +49,29 @@ export default function PrivacyPage() {
 
       <h3>Formulaire de contact</h3>
       <p>
-        Lorsque vous soumettez une demande via notre formulaire de contact, nous
-        collectons les données suivantes :
+        Lorsque vous soumettez une demande via notre formulaire de contact, y
+        compris pour l&apos;audit gratuit de votre site et une maquette de votre
+        page d&apos;accueil, nous collectons les données suivantes :
       </p>
       <ul>
         <li>
           <strong>Nom et prénom</strong> — identification de la demande
         </li>
         <li>
-          <strong>Adresse e-mail</strong> — pour vous répondre
+          <strong>Adresse e-mail</strong> — pour vous répondre et vous envoyer
+          l&apos;audit et la maquette
         </li>
         <li>
-          <strong>Message</strong>
+          <strong>Adresse de votre site web</strong>, si vous l&apos;indiquez — le
+          site à analyser
+        </li>
+        <li>
+          <strong>Message</strong>, si vous en écrivez un
         </li>
         <li>
           <strong>Adresse IP</strong> — utilisée de manière transitoire pour limiter
           le nombre d&apos;envois et prévenir les abus. Elle n&apos;est pas
           enregistrée.
-        </li>
-      </ul>
-
-      <h3>Demande d&apos;audit et de maquette</h3>
-      <p>
-        Lorsque vous demandez l&apos;audit gratuit de votre site et une maquette
-        de votre page d&apos;accueil, nous collectons les données suivantes :
-      </p>
-      <ul>
-        <li>
-          <strong>Nom et prénom</strong> — identification de la demande
-        </li>
-        <li>
-          <strong>Nom de l&apos;entreprise</strong> — pour trouver votre fiche
-          Google et préparer l&apos;audit
-        </li>
-        <li>
-          <strong>Adresse de votre site web</strong>, ou l&apos;indication que vous
-          n&apos;en avez pas encore — le site à analyser
-        </li>
-        <li>
-          <strong>Adresse e-mail</strong> — pour vous envoyer l&apos;audit et la
-          maquette
-        </li>
-        <li>
-          <strong>Adresse IP</strong> — utilisée de manière transitoire pour limiter
-          le nombre d&apos;envois, comme pour le formulaire de contact. Elle
-          n&apos;est pas enregistrée.
         </li>
       </ul>
 
