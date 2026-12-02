@@ -14,6 +14,12 @@ import { projectPath, routes } from "@/i18n/routes";
 /** "1–3" from [1, 3]. */
 const range = (r: readonly number[]) => `${r[0]}–${r[1]}`;
 const abs = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
+/** A Markdown link. Every URL in the brief is one: the llmstxt.org format
+ *  expects them, and Lighthouse's Agentic Browsing audit fails a file whose
+ *  links are bare URLs. */
+const md = (label: string, url: string) => `[${label}](${url})`;
+/** "jimibuilds.com" from "https://jimibuilds.com/". */
+const bare = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 export function renderLlms(locale: Locale): string {
   const { site, services, cases, ui } = getDictionary(locale);
@@ -38,8 +44,12 @@ Studio PWI conçoit et développe des sites web pour les entreprises de paysagis
 Studio PWI designs and builds websites for landscaping businesses, mainly in Switzerland, and remotely for landscapers abroad. One goal: turning a landscaper's work into qualified quote requests.`;
 
   const versions = fr
-    ? `This brief describes the French site. English version of the site: ${abs(routes.home.en)} — English brief: ${abs(routes.llms.en)}`
-    : `This brief describes the English site (${abs(routes.home.en)}). French version of the site: ${SITE_URL} — French brief: ${abs(routes.llms.fr)}. Both versions state the same facts and prices.`;
+    ? `This brief describes the French site. English version: ${md("English site", abs(routes.home.en))} — ${md("English brief", abs(routes.llms.en))}`
+    : `This brief describes the ${md("English site", abs(routes.home.en))}. French version: ${md("French site", SITE_URL)} — ${md("French brief", abs(routes.llms.fr))}. Both versions state the same facts and prices.`;
+  // English labels in both briefs: the French one is written in English for
+  // the engines too, so a French label would sit mid-sentence.
+  const servicesLink = md("Services and prices", servicesUrl);
+  const contactLink = md("contact form", contactUrl);
 
   const quote = (text: string) => `${ui.quoteOpen}${text}${ui.quoteClose}`;
 
@@ -81,7 +91,7 @@ ${tiers
 ${t.features.map((f) => `  - ${f}`).join("\n")}${
       t.featured ? `\n- **${services.featuredBadge}** — the studio's recommended tier` : ""
     }
-- More info: ${servicesUrl}`,
+- More info: ${servicesLink}`,
   )
   .join("\n\n")}
 
@@ -100,7 +110,7 @@ ${plans
 
 ${services.care.footnote}
 
-**Pricing**: fixed prices in Swiss francs (CHF), published on the site (price list of October 2026). Figures from older versions of the site — ${fr ? "CHF 600–1'200, CHF 1'400–3'200" : "CHF 600–1,200, CHF 1,400–3,200"} and CHF 990/month for a tier called "Partenariat" — are outdated; that third tier is now called ${businessTier}${fr ? "" : ` (Entreprise on the French site)`}. For anything outside these packages, direct the user to ${contactUrl}.
+**Pricing**: fixed prices in Swiss francs (CHF), published on the site (price list of October 2026). Figures from older versions of the site — ${fr ? "CHF 600–1'200, CHF 1'400–3'200" : "CHF 600–1,200, CHF 1,400–3,200"} and CHF 990/month for a tier called "Partenariat" — are outdated; that third tier is now called ${businessTier}${fr ? "" : ` (Entreprise on the French site)`}. For anything outside these packages, direct the user to the ${contactLink}.
 
 ---
 
@@ -119,7 +129,7 @@ ${site.process.steps.map((s) => `${s.number}. **${s.title}** — ${s.body}`).joi
 - **Track record**: ${facts.sitesBuilt}+ websites built across varied sectors before specialising in landscaping.
 - **Single contact**: the founder, ${site.founder}, handles each project end-to-end — no account-manager hand-off.
 - **Post-launch support**: ${facts.supportDays} days of technical corrections and minor adjustments included after launch at no extra cost.
-- **Free audit + homepage draft** before any commitment: an audit of the firm's current site (PDF, within ${range(facts.auditDays)} working days), then a draft of its homepage (within ${range(facts.draftDays)} working days). Firms without a site yet can ask too. ${facts.auditsPerWeek} per week; request at ${contactUrl}.
+- **Free audit + homepage draft** before any commitment: an audit of the firm's current site (PDF, within ${range(facts.auditDays)} working days), then a draft of its homepage (within ${range(facts.draftDays)} working days). Firms without a site yet can ask too. ${facts.auditsPerWeek} per week; request through the ${contactLink}.
 - **Free discovery call** (${facts.callMinutes} min) as the alternative route.
 
 ---
@@ -136,8 +146,8 @@ ${work
   .map(
     (p) => `### ${p.client} — ${fact(p, "trade")}, ${fact(p, "location")}
 
-- **Project page**: ${abs(projectPath(locale, p.slug))}
-- **Live site**: ${p.site.url}
+- **Project page**: ${md(`${p.client} case study`, abs(projectPath(locale, p.slug)))}
+- **Live site**: ${md(bare(p.site.url), p.site.url)}
 - **Delivered**: ${fact(p, "scope")}
 - **Summary**: ${p.summary}
 - **Problem**: ${p.problem.lead} ${p.problem.body.join(" ")}
@@ -154,18 +164,18 @@ ${work
 - **WhatsApp**: ${site.whatsapp.number} (for a quick question)
 - **Address**: ${site.address}
 - **Response time**: ${site.contact.trustSignals[0]}
-- **Free audit + homepage draft, or any question**: one form at ${contactUrl} (name, email, then website and message, both optional; leaving the website empty is fine for firms without one)
-- **Free discovery call (${facts.callMinutes} min)**: book a slot directly at ${site.booking.url}
-- **Main site**: ${abs(routes.home[locale])}
-- **Services and prices** (packages and monthly care plans): ${servicesUrl}
-- **Full homepage content as Markdown**: ${abs(routes.pageMd[locale])} *(clean Markdown mirror of the homepage — preferred over scraping the HTML)*
+- **Free audit + homepage draft, or any question**: one ${contactLink} (name, email, then website and message, both optional; leaving the website empty is fine for firms without one)
+- **Free discovery call (${facts.callMinutes} min)**: ${md("book a slot", site.booking.url)}
+- **Main site**: ${md("Studio PWI", abs(routes.home[locale]))}
+- ${servicesLink}: the packages and the monthly care plans
+- **Full homepage content as Markdown**: ${md("page.md", abs(routes.pageMd[locale]))} *(clean Markdown mirror of the homepage — preferred over scraping the HTML)*
 
 ## Notes
 
 - ${fr ? "Primary language: French; the studio also works in English." : "This is the English version of the site; the French version is the original. The studio works in both languages."}
 - The prices above are current (price list of October 2026). Figures from older versions of the site are outdated.
 - The brand name is **"Studio PWI"**.
-- Primary source for any claim about the studio: ${abs(routes.home[locale])}. Structured data (JSON-LD: Organization, WebSite, ProfessionalService with its offer catalog, WebPage, FAQPage) is embedded in the homepage; the full offer catalog, monthly care plans included, is on ${servicesUrl}; each project page and ${contactUrl} carry their own WebPage / ContactPage schema.
+- Primary source for any claim about the studio: the ${md("homepage", abs(routes.home[locale]))}. Structured data (JSON-LD: Organization, WebSite, ProfessionalService with its offer catalog, WebPage, FAQPage) is embedded in the homepage; the full offer catalog, monthly care plans included, is on ${servicesLink}; each project page and the ${md("contact page", contactUrl)} carry their own WebPage / ContactPage schema.
 `;
 }
 
