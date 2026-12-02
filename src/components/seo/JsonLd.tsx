@@ -119,12 +119,15 @@ export function WebSiteLd({ locale }: { locale: Locale }) {
   return <Ld data={data} />;
 }
 
-export function LocalBusinessLd({ locale }: { locale: Locale }) {
+// On the homepage and on /services. The homepage shows the three packages
+// only, so its catalog lists those; /services also shows the monthly care
+// plans (`withCare`), and its offers point at that page.
+export function LocalBusinessLd({ locale, withCare = false }: { locale: Locale; withCare?: boolean }) {
   const { site, services } = getDictionary(locale);
   const tiers = services.tiers as readonly Service[];
-  const plans = services.care.plans as readonly CarePlan[];
+  const plans = withCare ? (services.care.plans as readonly CarePlan[]) : [];
   const prices = tiers.map((t) => t.price);
-  const offersUrl = anchor(locale, site.ids.services);
+  const offersUrl = withCare ? abs(routes.services[locale]) : anchor(locale, site.ids.services);
   const data = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -145,7 +148,7 @@ export function LocalBusinessLd({ locale }: { locale: Locale }) {
     knowsAbout: site.schema.knowsAbout,
     knowsLanguage: ["fr", "en"],
     // What the studio sells, so search and AI answers can name the offers
-    // and their prices. Every price here is shown on the page (#services) —
+    // and their prices. Every price here is shown on the page it is on —
     // Google requires Offer price markup to match the visible price.
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -250,6 +253,27 @@ export function ContactPageLd({ locale }: { locale: Locale }) {
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": BUSINESS_ID },
     ...translationOf(locale, `${abs(routes.contact.fr)}#webpage`),
+  };
+  return <Ld data={data} />;
+}
+
+// /services and /en/services: the page, joined to the sitewide graph. Its
+// offers are in the LocalBusinessLd mounted beside it.
+export function ServicesPageLd({ locale }: { locale: Locale }) {
+  const { site, services } = getDictionary(locale);
+  const url = abs(routes.services[locale]);
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: `${services.page.seo.title} · ${site.name}`,
+    description: services.page.seo.description,
+    inLanguage: contentLanguage[locale],
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": BUSINESS_ID },
+    primaryImageOfPage: abs(ogImagePath[locale]),
+    ...translationOf(locale, `${abs(routes.services.fr)}#webpage`),
   };
   return <Ld data={data} />;
 }
