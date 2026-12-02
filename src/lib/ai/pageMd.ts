@@ -25,9 +25,8 @@ const LABELS = {
     duration: "Durée",
     includes: "Inclut :",
     moreInfo: "Plus d'infos",
-    requestAudit: "Demander l'audit",
+    requestAudit: "Formulaire (nom, email, site et message facultatifs)",
     alsoOn: "aussi sur",
-    generalForm: "Formulaire de contact (nom, email, message)",
     bookCall: "Réserver un appel de 30 minutes",
     meta: "Métadonnées",
     name: "Nom",
@@ -58,9 +57,8 @@ const LABELS = {
     duration: "Duration",
     includes: "Includes:",
     moreInfo: "More info",
-    requestAudit: "Request the audit",
+    requestAudit: "Form (name, email, optional website and message)",
     alsoOn: "also at",
-    generalForm: "Contact form (name, email, message)",
     bookCall: "Book a 30-minute call",
     meta: "Metadata",
     name: "Name",
@@ -161,14 +159,12 @@ export function renderPageMd(locale: Locale): string {
   rule();
 
   // ---------- Contact ----------
-  push(`## ${contact.title}`, "", contact.lead, "");
+  push(`## ${contact.title}`, "");
   for (const signal of contact.trustSignals) push(`- ${signal}`);
   push("", `- **Email**${L.sep} ${site.email}`, `- **WhatsApp**${L.sep} ${site.whatsapp.number}`, "");
-  push(`### ${site.audit.form.title}`, "", site.audit.form.lead, "");
+  push(`### ${contact.form.title}`, "", contact.form.lead, "");
   push(`${L.requestAudit}${L.sep} ${section(`#${site.ids.contact}`)} (${L.alsoOn} ${abs(routes.contact[locale])})`, "");
-  push(`### ${contact.generalTitle}`, "");
-  push(`${L.generalForm}${L.sep} ${section(`#${site.ids.contact}`)}`, "");
-  push(`### ${contact.booking.lead}`, "");
+  push(`### ${contact.call.lead}`, "");
   push(`${L.bookCall}${L.sep} ${site.booking.url}`, "");
   rule();
 
